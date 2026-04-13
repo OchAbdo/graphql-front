@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ApolloProvider } from "@apollo/client/react";
+import { apolloClient } from "@/lib/apollo-client";
+import ApolloWrapper from "@/component/ApolloWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +30,21 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ApolloWrapper>
+          {" "}
+          {/* ← remplace ApolloProvider */}
+          <nav className="bg-indigo-700 text-white px-6 py-4 flex gap-6 text-sm font-medium">
+            <a href="/" className="hover:underline">
+              Accueil
+            </a>
+            <a href="/users" className="hover:underline">
+              Utilisateurs
+            </a>
+          </nav>
+          <main className="max-w-4xl mx-auto px-4 py-8">{children}</main>
+        </ApolloWrapper>
+      </body>
     </html>
   );
 }
